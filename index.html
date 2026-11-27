@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>&#8203;</title>
+
+  <!-- 메신저/SNS 링크 미리보기 (Open Graph) 메타 태그 - Netlify 배포용 -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="&#8203;">
+  <meta property="og:image" content="./og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="./og-image.png">
+
+  <!-- Tailwind CSS & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700;900&family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* 스마트폰 화면 폭에 비례해 글씨와 전체 비율이 자동 조절되는 clamp 설정 */
+    html {
+      font-size: clamp(14.5px, 4.2vw, 18.5px);
+      width: 100%;
+      overflow-x: hidden;
+    }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: #090d16;
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+    }
+    .font-serif-kr {
+      font-family: 'Noto Serif KR', Georgia, serif;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #ffffff 0%, #fef08a 45%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+    }
+    .app-container {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: linear-gradient(180deg, #111c3a 0%, #0b1120 40%, #080c17 100%);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85);
+    }
+    .page-section {
+      display: none;
+      animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="selection:bg-amber-400 selection:text-slate-950">
+
+  <div class="app-container border-x border-slate-700/70 pb-28">
+    
+    <!-- 상단 고정 헤더 -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-950/90 border-b border-amber-400/30 px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <span class="text-amber-300 text-lg font-bold">✝</span>
+        <span class="text-sm font-bold tracking-wide text-amber-100 font-serif-kr">한국기독교장로회 오성교회</span>
+      </div>
+      <div class="flex items-center space-x-2">
+        <button onclick="openModal('nfcModal')" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/60 text-amber-200 text-xs font-bold hover:bg-amber-400/30 transition-all">
+          <i data-lucide="radio" class="w-3.5 h-3.5 text-amber-300 animate-pulse"></i>
+          <span>NFC·QR</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 상단 네비게이션 탭 (5단계: 안내 · 초청장 · 임직자 · 순서지 · 오시는길) -->
+    <nav class="px-2.5 pt-3 pb-2 sticky top-[3.3rem] z-30 backdrop-blur-md bg-slate-950/85">
+      <div class="grid grid-cols-5 gap-1 p-1.5 bg-slate-900 rounded-xl border border-slate-700 text-xs">
+        <button onclick="goToPage(1)" id="tab-btn-1" class="py-2 rounded-lg font-extrabold transition-all text-slate-950 bg-amber-300 shadow-sm text-center whitespace-nowrap">
+          안내
+        </button>
+        <button onclick="goToPage(2)" id="tab-btn-2" class="py-2 rounded-lg font-bold transition-all text-slate-100 hover:text-white text-center whitespace-nowrap">
+          초청장
+        </button>
+        <button onclick="goToPage(3)" id="tab-btn-3" class="py-2 rounded-lg font-bold transition-all text-slate-100 hover:text-white text-center whitespace-nowrap">
+          임직자
+        </button>
+        <button onclick="goToPage(4)" id="tab-btn-4" class="py-2 rounded-lg font-bold transition-all text-slate-100 hover:text-white text-center whitespace-nowrap flex items-center justify-center space-x-0.5">
+          <span>순서지</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+        </button>
+        <button onclick="goToPage(5)" id="tab-btn-5" class="py-2 rounded-lg font-bold transition-all text-slate-100 hover:text-white text-center whitespace-nowrap">
+          오시는길
+        </button>
+      </div>
+    </nav>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main class="flex-1 px-5 pt-3 pb-6">
+
+      <!-- ================= 1페이지: 안내 (메인 표지 · 일시/장소 · 교회소개) ================= -->
+      <section id="page-1" class="page-section active space-y-5 text-center">
+        <div class="pt-4 pb-1">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-amber-400/20 border-2 border-amber-300/70 text-amber-200 shadow-[0_0_25px_rgba(251,191,36,0.25)]">
+            <i data-lucide="cross" class="w-7 h-7"></i>
+          </div>
+          <p class="mt-3.5 text-xs font-bold tracking-widest text-amber-200 uppercase font-serif-kr">Ordination Service 2026</p>
+          <h1 class="mt-2 text-[1.625rem] font-extrabold font-serif-kr gold-gradient-text tracking-tight leading-snug">
+            장로 · 안수집사 · 권사<br>임직 감사예배
+          </h1>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900/95 border border-amber-400/40 shadow-md text-left">
+          <p class="text-amber-100 font-serif-kr text-[0.95rem] font-semibold leading-relaxed">
+            "네가 죽도록 충성하라<br>내가 생명의 관을 네게 주리라"
+          </p>
+          <p class="text-right text-xs font-bold text-amber-300 mt-2 font-serif-kr">— 요한계시록 2:10 —</p>
+        </div>
+
+        <div class="bg-amber-950/50 border border-amber-400/50 rounded-2xl p-4 text-left space-y-3">
+          <div class="flex items-center space-x-3 text-sm">
+            <span class="w-6 text-amber-300 flex justify-center"><i data-lucide="calendar" class="w-4 h-4"></i></span>
+            <div>
+              <span class="block text-[0.7rem] font-semibold text-amber-200">예배 일시</span>
+              <span class="text-white font-bold">2026년 12월 13일 (주일) 오후 4시</span>
+            </div>
+          </div>
+          <div class="flex items-center space-x-3 text-sm border-t border-amber-400/20 pt-2.5">
+            <span class="w-6 text-amber-300 flex justify-center"><i data-lucide="map-pin" class="w-4 h-4"></i></span>
+            <div>
+              <span class="block text-[0.7rem] font-semibold text-amber-200">예배 장소</span>
+              <span class="text-white font-bold">오성교회 본당 (2층)</span>
+              <span class="block text-xs text-slate-200 mt-0.5">경기도 평택시 오성면 숙성1길 6</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900/95 border border-slate-700 text-left space-y-2">
+          <div class="flex items-center space-x-1.5 text-amber-200 text-sm font-bold font-serif-kr">
+            <i data-lucide="church" class="w-4 h-4 text-amber-300"></i>
+            <span>오성교회 소개</span>
+          </div>
+          <p class="text-[0.85rem] text-slate-100 leading-[1.75] font-serif-kr">
+            오성교회는 평택지역의 성시화라는 사명을 띠고 1942년 3월에 설립된 이후 오늘날까지 예수 그리스도의 복음에 대한 증인의 사역과 사랑을 실천하는 살아있는 공동체의 모습을 유지하며 영혼을 구원하고자 하는 그리스도의 마음으로 사도행전에 나오는 교회의 사명을 감당하고자 노력하는 교회입니다.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1 pb-4">
+          <button onclick="goToPage(2)" class="py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 text-slate-950 font-extrabold text-sm flex items-center justify-center space-x-1.5 shadow-md">
+            <span>초청장 보기</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+          <button onclick="goToPage(4)" class="py-3.5 rounded-xl bg-slate-900 border border-amber-400/60 text-amber-200 font-bold text-sm flex items-center justify-center space-x-1.5">
+            <i data-lucide="scroll" class="w-4 h-4 text-amber-300"></i>
+            <span>예배 순서지</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= 2페이지: 초청장 (모시는 글 전문 & 당회 서명) ================= -->
+      <section id="page-2" class="page-section space-y-5">
+        <div class="text-center pt-2">
+          <span class="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-amber-400/20 text-amber-200 border border-amber-300/40">Invitation</span>
+          <h2 class="mt-2 text-2xl font-extrabold font-serif-kr gold-gradient-text">초대의 말씀</h2>
+          <p class="text-xs font-medium text-slate-200 mt-1">기쁨과 감사의 자리에 정중히 초대합니다</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900/95 border border-amber-400/40 shadow-lg space-y-4 text-white text-[0.95rem] font-medium leading-[1.9] font-serif-kr text-left">
+          <p>하나님의 크신 은혜와 평강이 섬기시는 교회와 가정 위에 늘 함께하시기를 기원합니다.</p>
+          <p>주님의 몸 된 오성교회를 위하여 기도로 헌신하며 눈물로 교회를 지켜온 귀한 일꾼들을 장로, 안수집사, 권사로 세우는 뜻깊은 자리를 마련하였습니다.</p>
+          <p>겸손과 순종으로 하나님 나라와 교회를 받들어갈 임직자들의 복된 첫걸음을 함께 축복해 주시고, 기도로 자리를 빛내주시면 큰 기쁨과 격려가 되겠습니다.</p>
+          
+          <div class="pt-5 mt-4 border-t border-slate-700 text-center space-y-1">
+            <p class="text-xs font-semibold text-slate-200 font-serif-kr">한국기독교장로회 오성교회</p>
+            <p class="text-base font-bold text-amber-200 font-serif-kr">당회장 이일신 목사 및 당회원 일동</p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-700 text-xs text-slate-100 space-y-1.5">
+          <p><strong class="text-amber-300">• 일시 :</strong> 2026년 12월 13일(주일) 오후 4시</p>
+          <p><strong class="text-amber-300">• 장소 :</strong> 오성교회 본당 (경기도 평택시 오성면 숙성1길 6)</p>
+          <p><strong class="text-amber-300">• 문의 :</strong> 031-681-1004 / 031-681-0155</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1 pb-4">
+          <button onclick="goToPage(1)" class="py-3.5 rounded-xl bg-slate-800 border border-slate-600 text-white font-bold text-xs">
+            안내로
+          </button>
+          <button onclick="goToPage(3)" class="py-3.5 rounded-xl bg-amber-300 text-slate-950 font-extrabold text-xs flex items-center justify-center space-x-1">
+            <span>임직자 명단 보기</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= 3페이지: 임직자 명단 ================= -->
+      <section id="page-3" class="page-section space-y-5">
+        <div class="text-center pt-2">
+          <span class="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-amber-400/20 text-amber-200 border border-amber-300/40">Workers of God</span>
+          <h2 class="mt-2 text-2xl font-extrabold font-serif-kr gold-gradient-text">임직자 소개</h2>
+          <p class="text-xs font-medium text-slate-200 mt-1">충성과 헌신으로 교회를 받들 임직자 명단입니다 (사진순서)</p>
+        </div>
+
+        <!-- 직분별 카드 1: 장로 임직 (2명) -->
+        <div class="rounded-2xl bg-slate-900/95 border border-amber-400/50 p-4 shadow-md space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-700 pb-2.5">
+            <div class="flex items-center space-x-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-300"></span>
+              <h3 class="font-serif-kr font-bold text-amber-200 text-base">장로 임직 (2명)</h3>
+            </div>
+            <span class="text-xs font-bold text-amber-300 font-mono">ELDER</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <div class="bg-slate-950 border border-slate-700 rounded-xl p-3 text-center">
+              <span class="text-base font-bold text-white font-serif-kr">문 제 원</span>
+            </div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl p-3 text-center">
+              <span class="text-base font-bold text-white font-serif-kr">유 학 재</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 직분별 카드 2: 안수집사 임직 (9명) -->
+        <div class="rounded-2xl bg-slate-900/95 border border-slate-700 p-4 shadow-md space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-700 pb-2.5">
+            <div class="flex items-center space-x-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-300"></span>
+              <h3 class="font-serif-kr font-bold text-sky-200 text-base">안수집사 임직 (9명)</h3>
+            </div>
+            <span class="text-xs font-bold text-slate-300 font-mono">DEACON</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">전 현 배</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">최 재 승</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">최 은 희</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">이 한 영</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">유 &nbsp; 철</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">허 점 자</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">최 용 우</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">권 인 선</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">김 진 선</span></div>
+          </div>
+        </div>
+
+        <!-- 직분별 카드 3: 권사 임직 (16명) -->
+        <div class="rounded-2xl bg-slate-900/95 border border-slate-700 p-4 shadow-md space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-700 pb-2.5">
+            <div class="flex items-center space-x-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-300"></span>
+              <h3 class="font-serif-kr font-bold text-emerald-200 text-base">권사 임직 (16명)</h3>
+            </div>
+            <span class="text-xs font-bold text-slate-300 font-mono">EXHORTER</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">김 영 일</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">장 수 길</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">김 미 옥</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">김 서 영</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">박 금 례</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">배 경 미</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">소 병 분</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">송 완 희</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">신 현 자</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">윤 여 정</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">이 규 순</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">이 순 향</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">임 승 순</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">정 해 자</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">최 진 경</span></div>
+            <div class="bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-1"><span class="text-[0.95rem] font-bold text-white font-serif-kr whitespace-nowrap">홍 승 숙</span></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pb-4">
+          <button onclick="goToPage(2)" class="py-3.5 rounded-xl bg-slate-800 border border-slate-600 text-white font-bold text-xs">
+            초청장으로
+          </button>
+          <button onclick="goToPage(4)" class="py-3.5 rounded-xl bg-amber-300 text-slate-950 font-extrabold text-xs flex items-center justify-center space-x-1">
+            <span>예배 순서지 보기</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= 4페이지: 디지털 순서지 (1부~5부 + 광고) ================= -->
+      <section id="page-4" class="page-section space-y-5">
+        <div class="text-center pt-2">
+          <span class="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-amber-400/20 text-amber-200 border border-amber-300/40">Order of Service</span>
+          <h2 class="mt-2 text-2xl font-extrabold font-serif-kr gold-gradient-text">임직감사예배 순서</h2>
+          <p class="text-xs font-medium text-slate-200 mt-1">찬송가·교독문·성경봉독을 누르시면 본문을 보실 수 있습니다</p>
+        </div>
+
+        <!-- 1부 예배 -->
+        <div class="bg-slate-900/95 rounded-2xl border border-slate-700 p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-700 pb-2.5">
+            <h3 class="font-serif-kr font-bold text-amber-300 text-base flex items-center space-x-1.5">
+              <span>1 부</span>
+              <span class="text-white font-semibold">| 예 배</span>
+            </h3>
+            <span class="text-xs font-semibold text-slate-100 text-right">인도 : 이일신 목사<br><span class="text-[0.7rem] font-normal text-amber-200">(전노회장/오성교회 당회장)</span></span>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between items-center py-1 border-b border-slate-800">
+              <span class="text-slate-200 font-medium">예 배 부 름</span>
+              <span class="text-white font-bold">인 도 자</span>
+            </div>
+            
+            <div onclick="openHymnModal(26)" class="flex justify-between items-center p-3 rounded-xl bg-amber-950/60 border border-amber-400/50 text-amber-100 cursor-pointer active:scale-95 transition-all">
+              <div>
+                <div class="flex items-center space-x-1.5">
+                  <i data-lucide="music" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                  <span class="font-bold text-white">찬 송 : 26장(통14장) 구세주를 아는 이들</span>
+                </div>
+                <span class="text-xs font-medium text-amber-200 pl-5">다 함 께</span>
+              </div>
+              <span class="text-xs font-bold px-2 py-1 rounded bg-amber-300 text-slate-950 shrink-0 ml-2">가사보기</span>
+            </div>
+
+            <div onclick="openResponsiveModal()" class="flex justify-between items-center p-3 rounded-xl bg-slate-950 border border-slate-600 text-white cursor-pointer active:scale-95 transition-all">
+              <div>
+                <div class="flex items-center space-x-1.5">
+                  <i data-lucide="book-open-check" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                  <span class="font-bold">교 독 문 : 108번 (임직식2)</span>
+                </div>
+                <span class="text-xs font-medium text-slate-200 pl-5">다 함 께</span>
+              </div>
+              <span class="text-xs font-bold px-2 py-1 rounded bg-slate-700 text-white shrink-0 ml-2">본문보기</span>
+            </div>
+
+            <div class="flex justify-between items-start py-1 border-b border-slate-800">
+              <span class="text-slate-200 font-medium">기 도</span>
+              <div class="text-right">
+                <span class="text-white font-bold">이재간 장로</span>
+                <span class="block text-xs text-slate-200">(부노회장/신갈장로교회)</span>
+              </div>
+            </div>
+
+            <!-- 성경봉독: 마태복음 16장 24절 본문 팝업 포함 -->
+            <div onclick="openScriptureModal()" class="flex justify-between items-center p-3 rounded-xl bg-slate-950 border border-amber-400/40 text-white cursor-pointer active:scale-95 transition-all">
+              <div>
+                <div class="flex items-center space-x-1.5">
+                  <i data-lucide="book-open" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                  <span class="font-bold text-white">성경봉독 : 마태복음 16장 24절</span>
+                </div>
+                <span class="block text-xs text-slate-200 pl-5 mt-0.5">조남권 목사 (전노회장/평택시찰장/평궁교회)</span>
+              </div>
+              <span class="text-xs font-bold px-2 py-1 rounded bg-amber-300 text-slate-950 shrink-0 ml-2">본문보기</span>
+            </div>
+
+            <div class="flex justify-between items-center py-1 border-b border-slate-800">
+              <span class="text-slate-200 font-medium">찬 양</span>
+              <span class="text-white font-bold">오성교회 시온성가대</span>
+            </div>
+
+            <div class="flex justify-between items-start py-1">
+              <div>
+                <span class="text-slate-200 font-bold">설 교</span>
+                <span class="block text-sm font-bold text-amber-200 mt-0.5 font-serif-kr">주님이 원하시는 나의 모습</span>
+              </div>
+              <div class="text-right shrink-0 ml-2">
+                <span class="text-amber-200 font-extrabold font-serif-kr text-[0.95rem]">백창기 목사</span>
+                <span class="block text-xs text-slate-200">(경기북노회 원로목사)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2부 장로 임직예식 -->
+        <div class="bg-slate-900/95 rounded-2xl border border-amber-400/50 p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-700 pb-2.5">
+            <h3 class="font-serif-kr font-bold text-amber-300 text-base flex items-center space-x-1.5">
+              <span>2 부</span>
+              <span class="text-white font-semibold">| 장로 임직예식</span>
+            </h3>
+          </div>
+
+          <div class="space-y-2.5 text-sm">
+            <div class="flex justify-between items-start py-1 border-b border-slate-800">
+              <span class="text-slate-200 font-medium">임직자소개</span>
+              <div class="text-right">
+                <span class="text-white font-bold">김창용 장로</span>
+                <span class="block text-xs text-slate-200">(당회 서기)</span>
+              </div>
+            </div>
+            <div class="flex justify-between items-center py-1 border-b border-slate-800">
+              <span class="text-slate-200 font-medium">서 약</span>
+              <span class="text-white font-bold">인 도 자</span>
+            </div>
+            <div class="flex justify-between items-start py-1 border-b border-slate-800">
+              <div>
+                <span class="text-slate-200 font-medium">임 직 의 례</span>
+                <span class="block text-xs text-amber-200 mt-0.5">기도, 안수, 선언, 악수례</span>
+              </div>
+              <span class="text-white font-bold">안 수 위 원</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-100 leading-relaxed">
+              <span class="text-amber-300 font-bold">* 안수위원 :</span> 박춘기 목사(전노회장), 박상환 목사(전노회장), 순서담당자, 오성교회 원로장로·시무장로
+            </div>
+            <div class="flex justify-between items-center py-1 border-b border-slate-800">
+              <span class="text-slate-200 font-medium">성 의 착 용</span>
+              <span class="text-white font-bold">당회원이 임직자에게</span>
+            </div>
+            <div class="flex justify-between items-center py-1 border-b border-slate-800">
+              <span class="text-slate-200 font-medium">임직패드림</span>
+              <span class="text-white font-bold">당 회 장</span>
+            </div>
+            <div class="flex justify-between items-start py-1">
+              <span class="text-slate-200 font-medium">임직축하패드림</span>
+              <div class="text-right">
+                <span class="text-white font-bold">김창용 장로</span>
+                <span class="block text-xs text-slate-200">(경기남장로회장)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3부 안수집사 임직예식 -->
+        <div class="bg-slate-900/95 rounded-2xl border border-slate-700 p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-700 pb-2.5">
+            <h3 class="font-serif-kr font-bold text-amber-300 text-base flex items-center space-x-1.5">
+              <span>3 부</span>
+              <span class="text-white font-semibold">| 안수집사 임직예식</span>
+            </h3>
+          </div>
+
+          <div class="space-y-2.5 text-sm">
+            <div class="flex justify-between items-start py-1 border-b border-slate-800">
+              <span class="text-slate-200 font-medium">임직자소개</span>
+              <div class="text-right">
+                <span class="text-white font-bold">김창용 장로</span>
+                <span class="block text-xs text-slate-200">(당회 서기)</span>
+              </div>
+            </div>
+            <div class="flex justify-between items-center py-1 border-b border-slate-800">
+              <span class="text-slate-200 font-medium">서 약</span>
+              <span class="text-white font-bold">인 도 자</span>
+            </div>
+            <div class="flex justify-between items-start py-1 border-b border-slate-800">
+              <div>
+                <span class="text-slate-200 font-medium">임 직 의 례</span>
+                <span class="block text-xs text-amber-200 mt-0.5">기도, 안수, 선언, 악수례</span>
+              </div>
+              <span class="text-white font-bold">안 수 위 원</span>
+            </div>
+            <div class="flex justify-between items-center py-1">
+              <span class="text-slate-200 font-medium">임직패증정</span>
+              <span class="text-white font-bold">당 회 장</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4부 권사 임직예식 -->
+        <div class="bg-slate-900/95 rounded-2xl border border-slate-700 p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-700 pb-2.5">
+            <h3 class="font-serif-kr font-bold text-amber-300 text-base flex items-center space-x-1.5">
+              <span>4 부</span>
+              <span class="text-white font-semibold">| 권사 임직예식</span>
+            </h3>
+          </div>
+
+          <div class="space-y-2.5 text-sm">
+            <div class="flex justify-between items-start py-1 border-b border-slate-800">
+              <span class="text-slate-200 font-medium">임직자소개</span>
+              <div class="text-right">
+                <span class="text-white font-bold">김창용 장로</span>
+                <span class="block text-xs text-slate-200">(당회 서기)</span>
+              </div>
+            </div>
+            <div class="flex justify-between items-center py-1 border-b border-slate-800">
+              <span class="text-slate-200 font-medium">서 약</span>
+              <span class="text-white font-bold">인 도 자</span>
+            </div>
+            <div class="flex justify-between items-start py-1 border-b border-slate-800">
+              <div>
+                <span class="text-slate-200 font-medium">임 직 의 례</span>
+                <span class="block text-xs text-amber-200 mt-0.5">기도, 안수, 선언, 악수례</span>
+              </div>
+              <span class="text-white font-bold">안 수 위 원</span>
+            </div>
+            <div class="flex justify-between items-center py-1">
+              <span class="text-slate-200 font-medium">임직패증정</span>
+              <span class="text-white font-bold">당 회 장</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5부 권면과 축하 -->
+        <div class="bg-slate-900/95 rounded-2xl border border-slate-700 p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-700 pb-2.5">
+            <h3 class="font-serif-kr font-bold text-amber-300 text-base flex items-center space-x-1.5">
+              <span>5 부</span>
+              <span class="text-white font-semibold">| 권면과 축하</span>
+            </h3>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between items-start py-1 border-b border-slate-800">
+              <span class="text-slate-200 font-medium">권 면</span>
+              <div class="text-right">
+                <span class="text-white font-bold">우규성 목사</span>
+                <span class="block text-xs text-slate-200">(전노회장/고시위원장/모은교회)</span>
+              </div>
+            </div>
+            <div class="flex justify-between items-start py-1 border-b border-slate-800">
+              <span class="text-slate-200 font-medium">축 사</span>
+              <div class="text-right">
+                <span class="text-white font-bold">윤호성 목사</span>
+                <span class="block text-xs text-slate-200">(전노회장/노아교회)</span>
+              </div>
+            </div>
+            <div class="flex justify-between items-start py-1 border-b border-slate-800">
+              <span class="text-slate-200 font-medium">축 가</span>
+              <div class="text-right">
+                <span class="text-amber-200 font-bold">주의 은혜라</span>
+                <span class="block text-xs text-slate-200">시무장로부부</span>
+              </div>
+            </div>
+            <div class="flex justify-between items-center py-1 border-b border-slate-800">
+              <span class="text-slate-200 font-medium">인사 및 광고</span>
+              <span class="text-white font-bold">나동균 장로</span>
+            </div>
+
+            <div onclick="openHymnModal(208)" class="flex justify-between items-center p-3 rounded-xl bg-amber-950/60 border border-amber-400/50 text-amber-100 cursor-pointer active:scale-95 transition-all">
+              <div>
+                <div class="flex items-center space-x-1.5">
+                  <i data-lucide="music" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                  <span class="font-bold text-white">찬 송 : 208장 내 주의 나라와(통246장)</span>
+                </div>
+                <span class="text-xs font-medium text-amber-200 pl-5">다 같 이</span>
+              </div>
+              <span class="text-xs font-bold px-2 py-1 rounded bg-amber-300 text-slate-950 shrink-0 ml-2">가사보기</span>
+            </div>
+
+            <div class="flex justify-between items-start py-1">
+              <span class="text-slate-200 font-bold">축 &nbsp;&nbsp;&nbsp; 도</span>
+              <div class="text-right">
+                <span class="text-amber-200 font-extrabold font-serif-kr text-[0.95rem]">심재영 목사</span>
+                <span class="block text-xs text-slate-200">(노회장/일죽교회)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 광고 카드 -->
+        <div class="bg-amber-950/40 border border-amber-400/50 rounded-2xl p-4 space-y-3">
+          <div class="text-center font-serif-kr font-extrabold text-amber-200 text-base tracking-widest border-b border-amber-400/30 pb-2">
+            광 &nbsp; 고
+          </div>
+          <ol class="text-[0.85rem] font-medium text-white space-y-2.5 leading-relaxed">
+            <li class="flex items-start space-x-2">
+              <span class="text-amber-300 font-extrabold">1.</span>
+              <span>오성교회 장로·안수집사·권사 임직예배를 드릴 수 있도록 허락하신 하나님께 감사드립니다.</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <span class="text-amber-300 font-extrabold">2.</span>
+              <span>바쁘신 가운데서도 원근각처에서 축복해주시기 위해 왕래하신 여러분께 진심으로 감사드립니다.</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <span class="text-amber-300 font-extrabold">3.</span>
+              <span>축복의 날에 귀한 순서를 맡아 주신 목사님과 장로님께 감사드립니다.</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <span class="text-amber-300 font-extrabold">4.</span>
+              <span>참석해 주신 모든 분들을 위해 임직자들이 기념품을 준비했습니다.</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <span class="text-amber-300 font-extrabold">5.</span>
+              <span>예식 후에 교회에서 저녁식사를 준비했습니다.</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1 pb-4">
+          <button onclick="goToPage(3)" class="py-3.5 rounded-xl bg-slate-800 border border-slate-600 text-white font-bold text-xs">
+            임직자 명단
+          </button>
+          <button onclick="goToPage(5)" class="py-3.5 rounded-xl bg-amber-300 text-slate-950 font-extrabold text-xs flex items-center justify-center space-x-1">
+            <span>오시는 길 & 길찾기</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= 5페이지: 오시는 길 & 내 위치 기반 길찾기 ================= -->
+      <section id="page-5" class="page-section space-y-5">
+        <div class="text-center pt-2">
+          <span class="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-amber-400/20 text-amber-200 border border-amber-300/40">Location & Guide</span>
+          <h2 class="mt-2 text-2xl font-extrabold font-serif-kr gold-gradient-text">오시는 길 및 안내</h2>
+          <p class="text-xs font-medium text-slate-200 mt-1">원하시는 지도 앱을 누르시면 현재 위치부터 길안내가 시작됩니다</p>
+        </div>
+
+        <div class="bg-slate-900/95 rounded-2xl border border-slate-700 p-4 space-y-3">
+          <div class="flex items-center space-x-2 text-amber-200 font-bold text-sm">
+            <i data-lucide="navigation" class="w-4 h-4 text-amber-300"></i>
+            <span>내 위치 기준 원터치 길찾기</span>
+          </div>
+
+          <div id="gps-status" class="hidden py-1.5 text-center text-xs font-bold text-amber-200 bg-amber-950 border border-amber-400/50 rounded-lg">
+            <span class="animate-pulse">📍 스마트폰 GPS 위치를 수신 중입니다...</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button onclick="startNavigation('naver')" class="py-3.5 px-2 rounded-xl bg-[#03C75A] text-white font-extrabold text-xs flex items-center justify-center space-x-2 active:scale-95 transition-all shadow-md">
+              <span class="font-black text-sm">N</span>
+              <span>네이버 지도</span>
+            </button>
+            <button onclick="startNavigation('kakao')" class="py-3.5 px-2 rounded-xl bg-[#FEE500] text-slate-950 font-extrabold text-xs flex items-center justify-center space-x-2 active:scale-95 transition-all shadow-md">
+              <i data-lucide="map" class="w-4 h-4 text-slate-950"></i>
+              <span>카카오맵</span>
+            </button>
+            <button onclick="startNavigation('tmap')" class="py-3.5 px-2 rounded-xl bg-[#E52528] text-white font-extrabold text-xs flex items-center justify-center space-x-2 active:scale-95 transition-all shadow-md">
+              <i data-lucide="compass" class="w-4 h-4"></i>
+              <span>티맵 (TMAP)</span>
+            </button>
+            <button onclick="startNavigation('google')" class="py-3.5 px-2 rounded-xl bg-[#3B82F6] text-white font-extrabold text-xs flex items-center justify-center space-x-2 active:scale-95 transition-all shadow-md">
+              <i data-lucide="globe" class="w-4 h-4"></i>
+              <span>구글 지도</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/95 rounded-2xl border border-slate-700 p-4 space-y-3">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs text-amber-300 font-bold">오성교회 본당 2층</p>
+              <p class="text-[0.95rem] font-bold text-white mt-1">경기도 평택시 오성면 숙성1길 6</p>
+              <p class="text-xs font-medium text-slate-300 mt-0.5">(지번: 숙성리 214)</p>
+            </div>
+            <button onclick="copyAddress()" class="p-2.5 rounded-xl bg-slate-800 border border-slate-600 text-white text-xs font-bold hover:bg-slate-700 active:scale-90 transition-all flex flex-col items-center shrink-0 ml-2">
+              <i data-lucide="copy" class="w-4 h-4 text-amber-300"></i>
+              <span class="text-[0.7rem] mt-1">주소복사</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-2.5 border-t border-slate-700">
+            <a href="tel:031-681-1004" class="py-3 rounded-xl bg-slate-950 border border-slate-600 text-center flex items-center justify-center space-x-1.5 text-xs font-bold text-white hover:text-amber-200">
+              <i data-lucide="phone-call" class="w-3.5 h-3.5 text-amber-300"></i>
+              <span>031-681-1004</span>
+            </a>
+            <a href="tel:031-681-0155" class="py-3 rounded-xl bg-slate-950 border border-slate-600 text-center flex items-center justify-center space-x-1.5 text-xs font-bold text-white hover:text-amber-200">
+              <i data-lucide="phone-call" class="w-3.5 h-3.5 text-amber-300"></i>
+              <span>031-681-0155</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-1 pb-8">
+          <button type="button" onclick="shareInvitation()" class="w-full py-4 rounded-xl bg-amber-300 text-slate-950 font-extrabold text-sm flex items-center justify-center space-x-2 active:scale-98 transition-all shadow-lg cursor-pointer">
+            <i data-lucide="share-2" class="w-4 h-4"></i>
+            <span>모바일 초청장 문구 & 링크 공유하기</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 하단 고정 퀵 액션 바 -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 mx-auto bg-slate-950/95 backdrop-blur-md border-t border-slate-700 p-3 flex space-x-2">
+      <button onclick="goToPage(1)" class="flex-1 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-xs font-bold flex items-center justify-center space-x-1.5">
+        <i data-lucide="home" class="w-3.5 h-3.5 text-amber-300"></i>
+        <span>첫 화면</span>
+      </button>
+      <button onclick="goToPage(4)" class="flex-1 py-2.5 rounded-xl bg-amber-950 border border-amber-400/70 text-amber-200 text-xs font-bold flex items-center justify-center space-x-1.5">
+        <i data-lucide="scroll" class="w-3.5 h-3.5 text-amber-300"></i>
+        <span>예배 순서지</span>
+      </button>
+      <button onclick="openModal('nfcModal')" class="py-2.5 px-3.5 rounded-xl bg-slate-900 border border-slate-600 text-amber-300 text-xs font-bold flex items-center justify-center">
+        <i data-lucide="qr-code" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ================= 모달: 성경봉독 (마태복음 16장 24절) ================= -->
+  <div id="scriptureModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-amber-400/50 rounded-2xl max-w-sm w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-slate-700 flex items-center justify-between bg-slate-950">
+        <div>
+          <span class="text-[0.7rem] font-bold text-amber-300 font-mono tracking-widest uppercase">성경봉독</span>
+          <h3 class="font-serif-kr font-bold text-white text-base mt-0.5">마태복음 16장 24절</h3>
+        </div>
+        <div class="flex items-center space-x-1.5">
+          <button onclick="adjustScriptureFontSize(-1)" class="px-2.5 py-1 rounded bg-slate-800 border border-slate-600 text-white font-bold text-xs">가-</button>
+          <button onclick="adjustScriptureFontSize(1)" class="px-2.5 py-1 rounded bg-slate-800 border border-slate-600 text-white font-bold text-xs">가+</button>
+          <button onclick="closeModal('scriptureModal')" class="p-1 text-slate-200 hover:text-white ml-1">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+      <div id="scripture-body" class="p-5 overflow-y-auto space-y-3 text-base font-medium font-serif-kr leading-relaxed text-white">
+        <p>
+          <span class="text-amber-300 font-bold mr-1.5">24절</span>
+          이에 예수께서 제자들에게 이르시되 누구든지 나를 따라오려거든 자기를 부인하고 자기 십자가를 지고 나를 따를 것이니라
+        </p>
+      </div>
+      <div class="p-3 bg-slate-950 border-t border-slate-700 text-center">
+        <button onclick="closeModal('scriptureModal')" class="w-full py-3 rounded-xl bg-amber-300 text-slate-950 text-xs font-extrabold">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 모달: 찬송가 가사 뷰어 ================= -->
+  <div id="hymnModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-amber-400/50 rounded-2xl max-w-sm w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-slate-700 flex items-center justify-between bg-slate-950">
+        <div>
+          <span class="text-[0.7rem] font-bold text-amber-300 font-mono tracking-widest uppercase">찬송가 가사</span>
+          <h3 id="hymn-title" class="font-serif-kr font-bold text-white text-base mt-0.5">찬송가</h3>
+        </div>
+        <div class="flex items-center space-x-1.5">
+          <button onclick="adjustFontSize(-1)" class="px-2.5 py-1 rounded bg-slate-800 border border-slate-600 text-white font-bold text-xs">가-</button>
+          <button onclick="adjustFontSize(1)" class="px-2.5 py-1 rounded bg-slate-800 border border-slate-600 text-white font-bold text-xs">가+</button>
+          <button onclick="closeModal('hymnModal')" class="p-1 text-slate-200 hover:text-white ml-1">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+      <div id="hymn-body" class="p-5 overflow-y-auto space-y-4 text-base font-medium font-serif-kr leading-relaxed text-white"></div>
+      <div class="p-3 bg-slate-950 border-t border-slate-700 text-center">
+        <button onclick="closeModal('hymnModal')" class="w-full py-3 rounded-xl bg-amber-300 text-slate-950 text-xs font-extrabold">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 모달: 교독문 108번(임직식2) ================= -->
+  <div id="responsiveModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-amber-400/50 rounded-2xl max-w-sm w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-slate-700 flex items-center justify-between bg-slate-950">
+        <div>
+          <span class="text-[0.7rem] font-bold text-amber-300 font-mono tracking-widest uppercase">Responsive Reading</span>
+          <h3 class="font-serif-kr font-bold text-white text-base mt-0.5">교독문 108번 (임직식 2)</h3>
+        </div>
+        <button onclick="closeModal('responsiveModal')" class="p-1 text-slate-200 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-3.5 text-[0.95rem] font-medium font-serif-kr leading-relaxed text-white">
+        <p><span class="text-amber-300 font-bold mr-1.5">인도자:</span>은사는 여러 가지나 성령은 같고</p>
+        <p><span class="text-sky-200 font-bold mr-1.5">회 &nbsp;&nbsp; 중:</span>직분은 여러 가지나 주는 같으며</p>
+        <p><span class="text-amber-300 font-bold mr-1.5">인도자:</span>또 사역은 여러 가지나 모든 것을 모든 사람 가운데서 이루시는 하나님은 같으니</p>
+        <p><span class="text-sky-200 font-bold mr-1.5">회 &nbsp;&nbsp; 중:</span>각 사람에게 성령을 나타내심은 유익하게 하려 하심이라</p>
+        <p><span class="text-amber-300 font-bold mr-1.5">인도자:</span>그러므로 형제들아 너희 가운데서 성령과 지혜가 충만하여 칭찬 받는 사람 일곱을 택하라 우리가 이 일을 그들에게 맡기고</p>
+        <p><span class="text-sky-200 font-bold mr-1.5">회 &nbsp;&nbsp; 중:</span>우리는 오로지 기도하는 일과 말씀 사역에 힘쓰리라 하니</p>
+        <p><span class="text-amber-300 font-bold mr-1.5">인도자:</span>맡은 자들에게 구할 것은 충성이니라</p>
+        <p><span class="text-amber-200 font-extrabold mr-1.5">다같이:</span>네가 죽도록 충성하라 그리하면 내가 생명의 관을 네게 주리라 (아멘)</p>
+      </div>
+      <div class="p-3 bg-slate-950 border-t border-slate-700 text-center">
+        <button onclick="closeModal('responsiveModal')" class="w-full py-3 rounded-xl bg-amber-300 text-slate-950 text-xs font-extrabold">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 모달: 현장 NFC / QR 배너 안내 ================= -->
+  <div id="nfcModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-amber-400/50 rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+      <div class="inline-flex p-3 rounded-2xl bg-amber-400/20 text-amber-300 border border-amber-300/50">
+        <i data-lucide="smartphone" class="w-8 h-8"></i>
+      </div>
+      <h3 class="text-base font-bold text-white font-serif-kr">현장 로비 스마트폰 태그 안내</h3>
+      <p class="text-xs font-medium text-slate-100 leading-relaxed">
+        교회 로비 X배너나 순서지 안내판의 <strong class="text-amber-300">NFC 구역</strong>에 스마트폰 뒷면을 대시거나 아래 QR코드를 스캔하시면 본 모바일 페이지로 즉시 연결됩니다.
+      </p>
+
+      <div class="bg-white p-3 rounded-2xl inline-block shadow-lg mx-auto">
+        <img id="qr-code-img" src="" alt="초청장 QR코드" class="w-36 h-36">
+      </div>
+
+      <div class="text-xs font-medium text-slate-200 space-y-1">
+        <p>• 아이폰: 상단 뒷면 태그</p>
+        <p>• 갤럭시: NFC 기본모드 켠 후 중앙 뒷면 태그</p>
+      </div>
+
+      <button onclick="closeModal('nfcModal')" class="w-full py-3 rounded-xl bg-amber-300 text-slate-950 font-extrabold text-xs">확인 완료</button>
+    </div>
+  </div>
+
+  <!-- 토스트 알림창 -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-amber-300 text-slate-950 font-extrabold text-xs shadow-lg transition-opacity duration-300 opacity-0 pointer-events-none whitespace-nowrap">
+    복사되었습니다.
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // 배포된 현재 웹사이트 주소(Netlify 정식 도메인) 자동 인식
+    function getShareUrl() {
+      const current = window.location.href;
+      if (current.startsWith("http") && !current.includes("googleusercontent.com") && !current.includes("gstatic.com")) {
+        return current.split('#')[0];
+      }
+      return "https://osung-ordination-2026.netlify.app";
+    }
+
+    const DEST_NAME = "오성교회";
+    const DEST_ADDR = "경기도 평택시 오성면 숙성1길 6";
+    const DEST_LAT = 36.994532; 
+    const DEST_LNG = 126.969145;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const targetUrl = getShareUrl();
+      const qrImg = document.getElementById("qr-code-img");
+      if (qrImg) {
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(targetUrl)}`;
+      }
+    });
+
+    function goToPage(pageNum) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const targetSec = document.getElementById(`page-${pageNum}`);
+      if (targetSec) targetSec.classList.add('active');
+
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.getElementById(`tab-btn-${i}`);
+        if (i === pageNum) {
+          btn.className = "py-2 rounded-lg font-extrabold transition-all text-slate-950 bg-amber-300 shadow-sm text-center whitespace-nowrap" + (i === 4 ? " flex items-center justify-center space-x-0.5" : "");
+        } else {
+          btn.className = "py-2 rounded-lg font-bold transition-all text-slate-100 hover:text-white text-center whitespace-nowrap" + (i === 4 ? " flex items-center justify-center space-x-0.5" : "");
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    const hymnData = {
+      26: {
+        title: "26장(통14장). 구세주를 아는 이들",
+        lyrics: `
+          <p><strong class="text-amber-300">1절</strong><br>구세주를 아는 이들 찬송하고 찬송하세<br>죄 사함을 받은 백성 찬송하고 찬송하세<br>주 예수의 크신 사랑 찬송하고 찬송하세</p>
+          <p><strong class="text-amber-300">[후렴]</strong><br>성부 성자 성령께 찬송과 영광 돌리세<br>성부 성자 성령께 영원 무궁히 아멘</p>
+          <p><strong class="text-amber-300">2절</strong><br>주의 자녀 된 자들아 찬송하고 찬송하세<br>주와 함께 걸어가며 찬송하고 찬송하세<br>승리의 주 우리 왕을 찬송하고 찬송하세</p>
+          <p><strong class="text-amber-300">3절</strong><br>영원하신 우리 주님 찬송하고 찬송하세<br>보좌 앞에 엎드려서 찬송하고 찬송하세<br>할렐루야 아멘으로 찬송하고 찬송하세</p>
+        `
+      },
+      208: {
+        title: "208장(통246장). 내 주의 나라와",
+        lyrics: `
+          <p><strong class="text-amber-300">1절</strong><br>내 주의 나라와 주 계신 성전과<br>피 흘려 사신 교회를 늘 사랑합니다</p>
+          <p><strong class="text-amber-300">2절</strong><br>내 주의 교회는 천성과 같아서<br>눈동자 같이 아끼사 늘 보호하시네</p>
+          <p><strong class="text-amber-300">3절</strong><br>이 교회 위하여 눈물과 기도로<br>내 생명 다하기까지 늘 봉사합니다</p>
+          <p><strong class="text-amber-300">4절</strong><br>성도의 교제와 교회의 위로와<br>구주와 맺은 언약을 늘 기뻐합니다</p>
+          <p><strong class="text-amber-300">5절</strong><br>하늘의 영광과 베푸신 은혜가<br>진리와 함께 영원히 시온에 넘치네 아멘</p>
+        `
+      }
+    };
+
+    let currentFontSize = 16;
+    function adjustFontSize(delta) {
+      currentFontSize = Math.min(24, Math.max(14, currentFontSize + delta * 2));
+      document.getElementById('hymn-body').style.fontSize = currentFontSize + 'px';
+    }
+
+    let currentScriptureFontSize = 16;
+    function adjustScriptureFontSize(delta) {
+      currentScriptureFontSize = Math.min(24, Math.max(14, currentScriptureFontSize + delta * 2));
+      document.getElementById('scripture-body').style.fontSize = currentScriptureFontSize + 'px';
+    }
+
+    function openHymnModal(num) {
+      const data = hymnData[num];
+      if (!data) return;
+      document.getElementById('hymn-title').innerText = data.title;
+      document.getElementById('hymn-body').innerHTML = data.lyrics;
+      openModal('hymnModal');
+    }
+
+    function openResponsiveModal() {
+      openModal('responsiveModal');
+    }
+
+    function openScriptureModal() {
+      openModal('scriptureModal');
+    }
+
+    function startNavigation(type) {
+      const statusEl = document.getElementById('gps-status');
+      statusEl.classList.remove('hidden');
+
+      if (!navigator.geolocation) {
+        statusEl.classList.add('hidden');
+        openFallbackMap(type);
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          statusEl.classList.add('hidden');
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+
+          if (type === 'naver') {
+            window.location.href = `nmap://route/car?slat=${lat}&slng=${lng}&sname=내위치&dlat=${DEST_LAT}&dlng=${DEST_LNG}&dname=${encodeURIComponent(DEST_NAME)}&appname=com.osung.church`;
+            setTimeout(() => {
+              window.open(`https://map.naver.com/v5/directions/${lng},${lat},내위치/${DEST_LNG},${DEST_LAT},${encodeURIComponent(DEST_NAME)}/-/car`, '_blank');
+            }, 700);
+          } else if (type === 'kakao') {
+            window.location.href = `kakaomap://route?sp=${lat},${lng}&ep=${DEST_LAT},${DEST_LNG}&by=CAR`;
+            setTimeout(() => {
+              window.open(`https://map.kakao.com/link/to/${encodeURIComponent(DEST_NAME)},${DEST_LAT},${DEST_LNG}`, '_blank');
+            }, 700);
+          } else if (type === 'tmap') {
+            window.location.href = `tmap://route?goalname=${encodeURIComponent(DEST_NAME)}&goallat=${DEST_LAT}&goallng=${DEST_LNG}`;
+            setTimeout(() => {
+              window.open(`https://map.naver.com/v5/search/${encodeURIComponent(DEST_ADDR)}`, '_blank');
+            }, 700);
+          } else if (type === 'google') {
+            window.open(`https://www.google.com/maps/dir/?api=1&origin=${lat},${lng}&destination=${DEST_LAT},${DEST_LNG}&travelmode=driving`, '_blank');
+          }
+        },
+        (error) => {
+          statusEl.classList.add('hidden');
+          openFallbackMap(type);
+        },
+        { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
+      );
+    }
+
+    function openFallbackMap(type) {
+      if (type === 'naver') {
+        window.open(`https://map.naver.com/v5/search/${encodeURIComponent(DEST_ADDR)}`, '_blank');
+      } else if (type === 'kakao') {
+        window.open(`https://map.kakao.com/link/search/${encodeURIComponent(DEST_ADDR)}`, '_blank');
+      } else if (type === 'google') {
+        window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(DEST_ADDR)}`, '_blank');
+      } else {
+        window.open(`https://map.naver.com/v5/search/${encodeURIComponent(DEST_ADDR)}`, '_blank');
+      }
+    }
+
+    function fallbackCopyText(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg))
+          .catch(() => execCommandCopy(text, successMsg));
+      } else {
+        execCommandCopy(text, successMsg);
+      }
+    }
+
+    function execCommandCopy(text, successMsg) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-9999px";
+      textArea.style.top = "0";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+
+      try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+          showToast(successMsg);
+        } else {
+          window.prompt("아래 내용을 길게 눌러 복사해 주세요:", text);
+        }
+      } catch (err) {
+        window.prompt("아래 내용을 길게 눌러 복사해 주세요:", text);
+      }
+      document.body.removeChild(textArea);
+    }
+
+    function copyAddress() {
+      fallbackCopyText(DEST_ADDR, "교회 주소가 복사되었습니다.");
+    }
+
+    function shareInvitation() {
+      const shareUrl = getShareUrl();
+      const shareText = `[2026 오성교회 임직 감사예배]\n장로·안수집사·권사 임직 | 12월 13일(주일) 오후 4시, 오성교회 본당 2층\n\n모바일 초청장 및 순서지:\n${shareUrl}`;
+
+      if (navigator.share && window.isSecureContext) {
+        navigator.share({
+          title: "2026 오성교회 임직 감사예배",
+          text: shareText,
+          url: shareUrl
+        }).catch((err) => {
+          if (err.name !== 'AbortError') {
+            fallbackCopyText(shareText, "초청 안내문과 링크가 복사되었습니다.");
+          }
+        });
+      } else {
+        fallbackCopyText(shareText, "초청 안내문과 링크가 복사되었습니다.");
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.innerText = msg;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
