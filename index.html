@@ -5,12 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>&#8203;</title>
 
-  <!-- 메신저/SNS 링크 미리보기 (Open Graph) 메타 태그 - Netlify 배포용 -->
+  <!-- 카카오톡/SNS 링크 미리보기 (Open Graph) 메타 태그 - GitHub Pages 배포용 -->
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://osungchurch.github.io/invitation/">
   <meta property="og:title" content="&#8203;">
-  <meta property="og:image" content="./og-image.png">
+  <meta property="og:description" content="&#8203;">
+  <meta property="og:image" content="https://osungchurch.github.io/invitation/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="./og-image.png">
+  <meta name="twitter:title" content="&#8203;">
+  <meta name="twitter:description" content="&#8203;">
+  <meta name="twitter:image" content="https://osungchurch.github.io/invitation/og-image.png">
 
   <!-- Tailwind CSS & Lucide Icons -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -173,7 +177,7 @@
         </div>
       </section>
 
-      <!-- ================= 2페이지: 초청장 (모시는 글 전문 & 당회 서명) ================= -->
+      <!-- ================= 2페이지: 초청장 (모시는 글 전문 & 담임목사 서명) ================= -->
       <section id="page-2" class="page-section space-y-5">
         <div class="text-center pt-2">
           <span class="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-amber-400/20 text-amber-200 border border-amber-300/40">Invitation</span>
@@ -799,13 +803,15 @@
   <script>
     lucide.createIcons();
 
-    // 배포된 현재 웹사이트 주소(Netlify 정식 도메인) 자동 인식
+    const OFFICIAL_URL = "https://osungchurch.github.io/invitation/";
+
+    // 배포된 현재 웹사이트 주소(GitHub Pages 정식 도메인) 자동 인식
     function getShareUrl() {
       const current = window.location.href;
       if (current.startsWith("http") && !current.includes("googleusercontent.com") && !current.includes("gstatic.com")) {
-        return current.split('#')[0];
+        return current.split('#')[0].split('?')[0];
       }
-      return "https://osung-ordination-2026.netlify.app";
+      return OFFICIAL_URL;
     }
 
     const DEST_NAME = "오성교회";
